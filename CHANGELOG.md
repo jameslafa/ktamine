@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-11-22
+
+- "While downloading" now shows what it is tracking in the tray tooltip and menu
+  status: the name of the file being written (plus how many others), or
+  "waiting for a download to start" when nothing is growing yet
+
 ## 0.1.1 — 2026-10-17
 
 - "While downloading" now sees downloads in nested folders (up to six levels

@@ -36,6 +36,11 @@
     <binary>ktamine</binary>
   </provides>
   <releases>
+    <release version="0.1.2" date="2026-11-22">
+      <description>
+        <p>Shows which file "While downloading" is tracking, in the tray tooltip and menu.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-10-17">
       <description>
         <p>Fixes download detection in nested folders and lists apps started at login.</p>
