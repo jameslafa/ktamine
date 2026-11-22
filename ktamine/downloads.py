@@ -35,8 +35,10 @@ def _files(folder, depth=6):
         return
 
 
-def in_progress(folder=None):
+def active_files(folder=None):
+    """Names of the files in `folder` that are still being written, most recent first."""
     now = time.time()
+    found = []
     for entry in _files(folder or download_dir()):
         try:
             age = now - entry.stat(follow_symlinks=False).st_mtime
@@ -44,5 +46,9 @@ def in_progress(folder=None):
             continue
         window = PARTIAL_WINDOW if entry.name.lower().endswith(PARTIAL_SUFFIXES) else WRITE_WINDOW
         if age < window:
-            return True
-    return False
+            found.append((age, entry.name))
+    return [name for _, name in sorted(found)]
+
+
+def in_progress(folder=None):
+    return bool(active_files(folder))

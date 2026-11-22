@@ -19,7 +19,9 @@ on/off for the default duration (indefinitely unless changed in Settings).
   - **While downloading in ~/Downloads**: lasts while files in that folder (or its
     subfolders) are still being written. It ends once nothing has been written for a
     minute, or 5 minutes for partial downloads like `.part` and `.fdmdownload`, so
-    finished and paused downloads both end it
+    finished and paused downloads both end it. The tray tooltip and menu status show
+    the file being tracked (e.g. `ubuntu.iso.part (+1 more)`), or "waiting for a
+    download to start" while nothing is growing yet
 - **Settings**
   - **Default duration** for left-click, the shortcut and `--on`
   - **Remind me before a timer ends**: a notification with +15 min … +2 hours buttons

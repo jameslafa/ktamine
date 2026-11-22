@@ -54,6 +54,16 @@ class Condition:
     holds: Callable[[], bool]
     ended: str           # notification once it stops holding
     grace_ms: int = 0    # don't end within this long of starting
+    detail: Callable[[], str] | None = None  # live info shown next to the label
+
+
+def _download_detail(folder):
+    files = downloads.active_files(folder)
+    if not files:
+        return "waiting for a download to start"
+    more = f" (+{len(files) - 1} more)" if len(files) > 1 else ""
+    name = files[0] if len(files[0]) <= 40 else files[0][:37] + "…"
+    return f"{name}{more}"
 
 
 def _ms_until(time):
@@ -359,7 +369,8 @@ class TrayApp:
         folder = self._download_dir()
         self.start(condition=Condition(
             "while downloading", lambda: downloads.in_progress(folder),
-            "No download activity. Keep-awake ended.", grace_ms=60_000))
+            "No download activity. Keep-awake ended.", grace_ms=60_000,
+            detail=lambda: _download_detail(folder)))
 
     def _download_dir(self):
         return Path(self.settings.value("download_dir", "") or downloads.download_dir())
@@ -389,6 +400,7 @@ class TrayApp:
     def _check_condition(self):
         c = self.condition
         if self.condition_age.elapsed() < c.grace_ms or c.holds():
+            self._refresh()
             return
         self.stop()
         self.tray.showMessage(APP_NAME, c.ended, self.icon_off)
@@ -438,6 +450,8 @@ class TrayApp:
             text = "Inactive"
         elif self.condition:
             text = f"Active — {self.condition.label}"
+            if self.condition.detail:
+                text += f": {self.condition.detail()}"
         elif remaining is None:
             text = "Active — indefinitely"
         else:
