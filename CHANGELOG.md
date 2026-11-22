@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-11-22
+
+- New "While uploading" session: stays awake while the computer sends at least
+  500 kB/s over the network, whatever program does it (rsync, scp, cloud sync…).
+  Ends after 2 minutes without such an upload, so short pauses are tolerated.
+  The tray shows the current rate
+
 ## 0.1.2 — 2026-11-22
 
 - "While downloading" now shows what it is tracking in the tray tooltip and menu

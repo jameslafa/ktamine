@@ -36,6 +36,11 @@
     <binary>ktamine</binary>
   </provides>
   <releases>
+    <release version="0.2.0" date="2026-11-22">
+      <description>
+        <p>Adds "While uploading": stays awake while the network upload is steady, whatever program is sending.</p>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-11-22">
       <description>
         <p>Shows which file "While downloading" is tracking, in the tray tooltip and menu.</p>

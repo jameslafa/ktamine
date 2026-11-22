@@ -22,6 +22,9 @@ on/off for the default duration (indefinitely unless changed in Settings).
     finished and paused downloads both end it. The tray tooltip and menu status show
     the file being tracked (e.g. `ubuntu.iso.part (+1 more)`), or "waiting for a
     download to start" while nothing is growing yet
+  - **While uploading**: lasts while the network upload is at least 500 kB/s,
+    and ends after 2 minutes without it, whatever program is sending. The tray
+    shows the current rate
 - **Settings**
   - **Default duration** for left-click, the shortcut and `--on`
   - **Remind me before a timer ends**: a notification with +15 min … +2 hours buttons

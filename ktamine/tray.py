@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
-from . import APP_NAME, apps, downloads
+from . import APP_NAME, apps, downloads, network
 from .inhibitor import Inhibitor
 from .notifier import Notifier
 from .sleepwatch import LockWatcher, SleepWatcher
@@ -194,6 +194,7 @@ class TrayApp:
         sub.addAction("While an app is running…").triggered.connect(self._while_app)
         self.while_downloading_act = sub.addAction("")
         self.while_downloading_act.triggered.connect(self._while_downloading)
+        sub.addAction("While uploading").triggered.connect(self._while_uploading)
         m.addSeparator()
 
         settings = m.addMenu(QIcon.fromTheme("configure"), "Settings")
@@ -371,6 +372,14 @@ class TrayApp:
             "while downloading", lambda: downloads.in_progress(folder),
             "No download activity. Keep-awake ended.", grace_ms=60_000,
             detail=lambda: _download_detail(folder)))
+
+    def _while_uploading(self):
+        # The grace period leaves time to start the upload after the session.
+        monitor = network.UploadMonitor()
+        self.start(condition=Condition(
+            "while uploading", monitor.active,
+            "Upload finished. Keep-awake ended.", grace_ms=30_000,
+            detail=monitor.describe))
 
     def _download_dir(self):
         return Path(self.settings.value("download_dir", "") or downloads.download_dir())
