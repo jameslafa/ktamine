@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-08
+
+- Fixed sessions ending early when "Allow display to sleep" and "End session when
+  the screen locks" were both on: the automatic screen lock ended the session.
+  The lock option is now ignored and greyed out while the display can sleep
+
 ## 0.2.0 — 2026-11-22
 
 - New "While uploading" session: stays awake while the computer sends at least

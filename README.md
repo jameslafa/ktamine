@@ -50,8 +50,9 @@ ktamine --off      # turn off
 - "While an app is running" finds apps through the systemd units Plasma starts
   them in, so it lists apps launched from the menu, taskbar, KRunner or autostart.
   Apps started from a terminal aren't listed, and games run inside Steam's unit.
-- "Ends when the screen locks" includes automatic locks: on Wayland KDE can't
-  report idle time, so manual and automatic locks can't be told apart.
+- "End session when the screen locks" only applies when the display isn't allowed
+  to sleep. Otherwise KDE locks the screen by itself, and ktamine can't tell that
+  apart from you locking it.
 
 ## How it works
 

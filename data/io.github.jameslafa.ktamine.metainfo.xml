@@ -36,6 +36,11 @@
     <binary>ktamine</binary>
   </provides>
   <releases>
+    <release version="0.2.1" date="2026-12-08">
+      <description>
+        <p>Fixes sessions ending at the automatic screen lock when the display is allowed to sleep.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-11-22">
       <description>
         <p>Adds "While uploading": stays awake while the network upload is steady, whatever program is sending.</p>

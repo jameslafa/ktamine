@@ -221,7 +221,7 @@ class TrayApp:
         self.end_on_lock_act = settings.addAction("End session when the screen locks")
         self.end_on_lock_act.setCheckable(True)
         self.end_on_lock_act.setChecked(self.settings.value("end_on_lock", False, type=bool))
-        self.end_on_lock_act.setEnabled(self.lock_watcher.connected)
+        self._show_lock_option()
         self.end_on_lock_act.toggled.connect(lambda on: self.settings.setValue("end_on_lock", on))
 
         self.download_dir_act = settings.addAction("")
@@ -336,8 +336,17 @@ class TrayApp:
             self.stop()
 
     def _on_lock(self):
-        if self.inhibitor.active and self.end_on_lock_act.isChecked():
+        # With display sleep allowed the screen also locks by itself, so a lock
+        # doesn't mean the user is done.
+        if (self.inhibitor.active and self.end_on_lock_act.isChecked()
+                and not self.display_act.isChecked()):
             self.stop()
+
+    def _show_lock_option(self):
+        allowed = self.display_act.isChecked()
+        self.end_on_lock_act.setEnabled(self.lock_watcher.connected and not allowed)
+        note = " (not while the display can sleep)" if allowed else ""
+        self.end_on_lock_act.setText(f"End session when the screen locks{note}")
 
     def _custom(self):
         minutes, ok = QInputDialog.getInt(None, APP_NAME, "Keep awake for (minutes):",
@@ -423,6 +432,7 @@ class TrayApp:
 
     def _display_toggled(self, allow):
         self.settings.setValue("allow_display_sleep", allow)
+        self._show_lock_option()
         if self.inhibitor.active:
             remaining = self._remaining_ms()
             self.inhibitor.activate(block_screen=not allow)
